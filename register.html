@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register & Login - GyaanSaagar</title>
+    <link rel="Icon" href="BookStore.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
+
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><img width="30" height="30" src="https://img.icons8.com/ios-filled/50/love-book.png"
+                    alt="love-book" /> GyaanSaagar</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalogue.html">Catalogue</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li id="nav-auth"><a href="register.html" class="active">Login/Register</a></li>
+                <li id="nav-logout" style="display:none;"><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <!-- Register Form -->
+        <div class="auth-box" id="register-box">
+            <h2>Create Account</h2>
+
+            <!-- Step 1: Gmail Verification -->
+            <div id="step-email" class="auth-step">
+                <label for="register-email">Email (Gmail only)</label>
+                <input type="email" id="register-email" placeholder="example@gmail.com">
+                <small class="error-msg" id="email-error"></small>
+                <!-- Changed button text to reflect email sending functionality -->
+                <button class="btn btn-primary" onclick="sendOTP()">Send OTP to Gmail</button>
+            </div>
+
+            <!-- Step 2: OTP Verification -->
+            <!-- Updated message to show that OTP was sent to Gmail -->
+            <div id="step-otp" class="auth-step" style="display:none;">
+                <p class="info-msg">OTP sent to your Gmail! Check your inbox.</p>
+                <label for="otp-input">Enter OTP</label>
+                <input type="text" id="otp-input" placeholder="6-digit OTP" maxlength="6">
+                <small class="error-msg" id="otp-error"></small>
+                <button class="btn btn-primary" onclick="verifyOTP()">Verify OTP</button>
+                <button class="btn btn-secondary" onclick="backToEmail()">Change Email</button>
+            </div>
+
+            <!-- Step 3: Account Details -->
+            <div id="step-details" class="auth-step" style="display:none;">
+                <label for="full-name">Full Name</label>
+                <input type="text" id="full-name" placeholder="John Doe">
+                <small class="error-msg" id="name-error"></small>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter password">
+                <small class="error-msg" id="password-error"></small>
+
+                <!-- Password Rules Validation -->
+                <div class="password-rules">
+                    <div class="rule" id="rule-length">
+                        <span class="icon">✗</span> At least 8 characters
+                    </div>
+                    <div class="rule" id="rule-lowercase">
+                        <span class="icon">✗</span> At least one lowercase letter
+                    </div>
+                    <div class="rule" id="rule-uppercase">
+                        <span class="icon">✗</span> At least one uppercase letter
+                    </div>
+                    <div class="rule" id="rule-number">
+                        <span class="icon">✗</span> At least one number
+                    </div>
+                    <div class="rule" id="rule-special">
+                        <span class="icon">✗</span> At least one special character
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" id="register-btn" onclick="register()" disabled>Register</button>
+            </div>
+
+            <p class="toggle-form">Already have an account? <a href="#" onclick="toggleAuth()">Login here</a></p>
+        </div>
+
+        <!-- Login Form -->
+        <div class="auth-box" id="login-box" style="display:none;">
+            <h2>Login to Your Account</h2>
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" placeholder="example@gmail.com">
+            <small class="error-msg" id="login-email-error"></small>
+
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Enter password">
+            <small class="error-msg" id="login-password-error"></small>
+
+            <button class="btn btn-primary" onclick="login()">Login</button>
+            <p class="toggle-form">Don't have an account? <a href="#" onclick="toggleAuth()">Register here</a></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

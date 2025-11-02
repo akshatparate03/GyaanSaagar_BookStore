@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue - GyaanSaagar</title>
+    <link rel="Icon" href="BookStore.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
+
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><img width="30" height="30" src="https://img.icons8.com/ios-filled/50/love-book.png"
+                    alt="love-book" /> GyaanSaagar</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalogue.html" class="active">Catalogue</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li id="nav-auth"><a href="register.html">Login/Register</a></li>
+                <li id="nav-logout" style="display:none;"><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Wrapped with page-wrapper for consistent footer positioning -->
+    <div class="page-wrapper">
+        <div class="catalogue-container">
+            <h1>Book Catalogue</h1>
+
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search by Title or Author Name...">
+            </div>
+
+            <!-- Books Grid -->
+            <div class="books-grid" id="books-grid">
+                <!-- Books will be populated by JavaScript -->
+            </div>
+
+            <!-- No Results Message -->
+            <div id="no-results" style="display:none; text-align:center; padding:40px;">
+                <p>No books found matching your search.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 GyaanSaagar. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/akshat-parate">LinkedIn</a>
+                <a href="https://github.com/akshatparate03">GitHub</a>
+                <a href="https://www.instagram.com/akshat_parate_2803?">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

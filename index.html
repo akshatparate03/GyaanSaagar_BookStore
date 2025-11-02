@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GyaanSaagar - Where Every Story Finds Its Reader</title>
+    <link rel="Icon" href="BookStore.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><img width="30" height="30" src="https://img.icons8.com/ios-filled/50/love-book.png"
+                    alt="love-book" />
+                <h3>GyaanSaagar</h3>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="catalogue.html">Catalogue</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li id="nav-auth"><a href="register.html">Login/Register</a></li>
+                <li id="nav-logout" style="display:none;"><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Wrapped with page-wrapper to ensure footer stays at bottom -->
+    <div class="page-wrapper">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content"></div>
+        </section>
+
+        <!-- Featured Books Section -->
+        <section class="featured-books">
+            <h2>Featured Books</h2>
+            <div class="books-grid" id="featured-books">
+                <!-- Featured books will be populated by JavaScript -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 GyaanSaagar. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/akshat-parate">LinkedIn</a>
+                <a href="https://github.com/akshatparate03">GitHub</a>
+                <a href="https://www.instagram.com/akshat_parate_2803?">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
