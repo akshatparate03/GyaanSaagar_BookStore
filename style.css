@@ -286,7 +286,6 @@ body {
   text-align: center;
 }
 
-/* ===== CART PAGE FIXES ===== */
 
 /* Cart Container */
 .cart-container {
@@ -296,7 +295,6 @@ body {
   flex: 1;
 }
 
-/* Main cart content - single column for items + summary */
 .cart-content {
   display: flex;
   flex-direction: column;
@@ -305,7 +303,6 @@ body {
   align-items: center;
 }
 
-/* Cart items container - 2 column grid for items */
 .cart-items {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -317,7 +314,6 @@ body {
   width: 100%;
 }
 
-/* Individual cart item styling */
 .cart-item {
   display: flex;
   flex-direction: column;
@@ -336,7 +332,6 @@ body {
   border-color: #00c6ff;
 }
 
-/* Cart item image */
 .cart-item-image {
   width: 100%;
   height: 200px;
@@ -511,11 +506,6 @@ body {
   text-decoration: underline;
 }
 
-/* ----------------------
-   AUTH / REGISTER / LOGIN STYLES (improved)
-   ---------------------- */
-
-/* Container centers the card both vertically and horizontally */
 .auth-container {
   min-height: 70vh;
   display: flex;
@@ -537,7 +527,6 @@ body {
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
-/* Slight lift on hover (prefers-reduced-motion safe) */
 @media (prefers-reduced-motion: no-preference) {
   .auth-box:hover {
     transform: translateY(-4px);
@@ -680,7 +669,6 @@ body {
   color: #00c6ff;
 }
 
-/* ===== RESPONSIVE NAVBAR ===== */
 .menu-icon {
   display: none;
   font-size: 28px;
@@ -693,7 +681,6 @@ body {
   transform: scale(1.1);
 }
 
-/* ===== RESPONSIVE DESIGN ===== */
 
 /* Tablets and smaller laptops */
 @media (max-width: 1024px) {

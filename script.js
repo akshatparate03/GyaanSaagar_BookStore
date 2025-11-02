@@ -1,6 +1,4 @@
-// ============================================
 // BOOK DATABASE
-// ============================================
 
 const books = [
   {
@@ -67,9 +65,7 @@ const books = [
   },
 ];
 
-// ============================================
 // AUTH FUNCTIONS
-// ============================================
 
 // Gmail validation with strict rules
 function validateGmail(email) {
@@ -110,7 +106,6 @@ function sendOTP() {
 }
 
 function sendOTPViaGmail(email, otp) {
-  // Replace with your Google Apps Script Web App URL
   const scriptUrl =
     "https://script.google.com/macros/s/AKfycby0fPlQDVbCNtzgGLpjZsYmzVwCPfBgIgsh0H-y3IdYGduCXCYpe7xPP7yvIPjaqxuKuA/exec";
 
@@ -380,9 +375,7 @@ function updateAuthUI() {
   }
 }
 
-// ============================================
 // BOOKS AND CART FUNCTIONS
-// ============================================
 
 // Display featured books on home page
 function displayFeaturedBooks() {
@@ -594,9 +587,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// ============================================
 // INITIALIZATION
-// ============================================
 
 // Initialize on page load
 document.addEventListener("DOMContentLoaded", () => {
