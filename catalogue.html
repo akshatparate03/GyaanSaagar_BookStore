@@ -8,7 +8,54 @@
     <link rel="Icon" href="BookStore.png" type="image/x-icon">
     <link rel="stylesheet" href="style.css">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
+    <style>
+        .catalogue-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
 
+        .catalogue-header h1 {
+            margin: 0;
+        }
+
+        .xml-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(238, 90, 111, 0.3);
+            transition: all 0.3s;
+        }
+
+        .xml-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(238, 90, 111, 0.4);
+        }
+
+        .xml-button i {
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .catalogue-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .xml-button {
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -30,7 +77,13 @@
     <!-- Wrapped with page-wrapper for consistent footer positioning -->
     <div class="page-wrapper">
         <div class="catalogue-container">
-            <h1>Book Catalogue</h1>
+            <div class="catalogue-header">
+                <h1>Book Catalogue</h1>
+                <a href="XML_Viewer.html" class="xml-button">
+                    <i class="ri-file-code-line"></i>
+                    View XML Catalog
+                </a>
+            </div>
 
             <!-- Search Bar -->
             <div class="search-bar">

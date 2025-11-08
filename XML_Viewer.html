@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XML Book Catalog - GyaanSaagar</title>
+    <link rel="Icon" href="BookStore.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
+    <style>
+        .xml-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .xml-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .xml-header h1 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .xml-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .validation-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .validation-section h2 {
+            color: #0072ff;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .validation-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .validation-card {
+            background: linear-gradient(135deg, #e0f2ff 0%, #f0f7ff 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #0072ff;
+        }
+
+        .validation-card h3 {
+            color: #0072ff;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .validation-card p {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .xml-display {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .xml-display h2 {
+            color: #0072ff;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .books-xml-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .book-xml-card {
+            background: #f8f9fa;
+            border: 2px solid #e0e7ff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .book-xml-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 114, 255, 0.15);
+            border-color: #00c6ff;
+        }
+
+        .book-xml-card h3 {
+            color: #0072ff;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 0.5rem;
+        }
+
+        .xml-field {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .xml-field-label {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.25rem;
+        }
+
+        .xml-field-value {
+            color: #555;
+        }
+
+        .xml-price {
+            color: #0072ff;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .code-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .code-section h2 {
+            color: #0072ff;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .code-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e0e7ff;
+        }
+
+        .code-tab {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .code-tab.active {
+            color: #0072ff;
+            border-bottom-color: #0072ff;
+        }
+
+        .code-tab:hover {
+            color: #0072ff;
+        }
+
+        .code-content {
+            display: none;
+        }
+
+        .code-content.active {
+            display: block;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .code-block .tag {
+            color: #569cd6;
+        }
+
+        .code-block .attr {
+            color: #9cdcfe;
+        }
+
+        .code-block .value {
+            color: #ce9178;
+        }
+
+        .code-block .comment {
+            color: #6a9955;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .xml-container {
+                padding: 0 1rem;
+            }
+
+            .validation-info {
+                grid-template-columns: 1fr;
+            }
+
+            .books-xml-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .code-tabs {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .books-xml-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 1400px) and (min-width: 1025px) {
+            .books-xml-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><img width="30" height="30" src="https://img.icons8.com/ios-filled/50/love-book.png"
+                    alt="love-book" /> GyaanSaagar</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalogue.html">Catalogue</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li id="nav-auth"><a href="register.html">Login/Register</a></li>
+                <li id="nav-logout" style="display:none;"><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+        <div class="xml-container">
+            <a href="catalogue.html" class="btn btn-secondary back-button">
+                <i class="ri-arrow-left-line"></i> Back
+            </a>
+
+            <div class="xml-header">
+                <h1><img src="Books.png" alt="Books"> XML Book Catalog</h1>
+                <p>Complete book information with DTD and XML Schema validation</p>
+            </div>
+
+            <!-- Validation Information -->
+            <div class="validation-section">
+                <h2><img src="Search.png" alt="Search"> Validation Methods</h2>
+                <div class="validation-info">
+                    <div class="validation-card">
+                        <h3><img src="Page 1.png" alt="Page"> DTD Validation</h3>
+                        <p>Document Type Definition ensures the XML structure follows predefined rules. It validates
+                            element hierarchy and required attributes.</p>
+                    </div>
+                    <div class="validation-card">
+                        <h3><img src="Page 2.png" alt="Page"> XML Schema (XSD)</h3>
+                        <p>XML Schema provides more advanced validation with data types, patterns, and constraints. It
+                            validates ISBN format and price decimals.</p>
+                    </div>
+                </div>
+                <p style="color: #666; text-align: center; margin-top: 1rem;">
+                    <img src="CheackMark.png" alt="CheackMark"> This XML document is validated using both DTD and XML Schema standards
+                </p>
+            </div>
+
+            <!-- Book Display -->
+            <div class="xml-display">
+                <h2><img src="Chhoti Book.png" alt="Chhoti Book"> Book Catalog Data</h2>
+                <div class="books-xml-grid" id="books-xml-display"></div>
+            </div>
+
+            <!-- Code Display Section -->
+            <div class="code-section">
+                <h2><img src="Computer.png" alt="Computer"> View XML Files</h2>
+                <div class="code-tabs">
+                    <button class="code-tab active" onclick="showCode('xml')">books.xml</button>
+                    <button class="code-tab" onclick="showCode('dtd')">books.dtd</button>
+                    <button class="code-tab" onclick="showCode('xsd')">books.xsd</button>
+                </div>
+
+                <div id="xml-code" class="code-content active">
+                    <div class="code-block" id="xml-display"></div>
+                </div>
+
+                <div id="dtd-code" class="code-content">
+                    <div class="code-block" id="dtd-display"></div>
+                </div>
+
+                <div id="xsd-code" class="code-content">
+                    <div class="code-block" id="xsd-display"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 GyaanSaagar. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/akshat-parate">LinkedIn</a>
+                <a href="https://github.com/akshatparate03">GitHub</a>
+                <a href="https://www.instagram.com/akshat_parate_2803?">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Book data with complete XML information
+        const booksXMLData = [
+            {
+                title: "The Great Gatsby",
+                author: "F. Scott Fitzgerald",
+                isbn: "978-0-7432-7356-5",
+                publisher: "Scribner",
+                edition: "1st Edition",
+                price: 12.99,
+                currency: "USD"
+            },
+            {
+                title: "To Kill a Mockingbird",
+                author: "Harper Lee",
+                isbn: "978-0-06-112008-4",
+                publisher: "HarperCollins",
+                edition: "50th Anniversary Edition",
+                price: 14.99,
+                currency: "USD"
+            },
+            {
+                title: "1984",
+                author: "George Orwell",
+                isbn: "978-0-452-28423-4",
+                publisher: "Penguin Books",
+                edition: "Reprint Edition",
+                price: 13.99,
+                currency: "USD"
+            },
+            {
+                title: "Pride and Prejudice",
+                author: "Jane Austen",
+                isbn: "978-0-14-143951-8",
+                publisher: "Penguin Classics",
+                edition: "Revised Edition",
+                price: 11.99,
+                currency: "USD"
+            },
+            {
+                title: "The Catcher in the Rye",
+                author: "J.D. Salinger",
+                isbn: "978-0-316-76948-0",
+                publisher: "Little, Brown and Company",
+                edition: "Mass Market Edition",
+                price: 10.99,
+                currency: "USD"
+            },
+            {
+                title: "Brave New World",
+                author: "Aldous Huxley",
+                isbn: "978-0-06-085052-4",
+                publisher: "Harper Perennial",
+                edition: "Modern Classics Edition",
+                price: 13.99,
+                currency: "USD"
+            },
+            {
+                title: "The Hobbit",
+                author: "J.R.R. Tolkien",
+                isbn: "978-0-547-92822-7",
+                publisher: "Mariner Books",
+                edition: "Illustrated Edition",
+                price: 15.99,
+                currency: "USD"
+            },
+            {
+                title: "Dune",
+                author: "Frank Herbert",
+                isbn: "978-0-441-17271-9",
+                publisher: "Ace",
+                edition: "Deluxe Edition",
+                price: 16.99,
+                currency: "USD"
+            }
+        ];
+
+        // Display books in card format
+        function displayBooksXML() {
+            const container = document.getElementById('books-xml-display');
+            container.innerHTML = booksXMLData.map(book => `
+                <div class="book-xml-card">
+                    <h3>${book.title}</h3>
+                    <div class="xml-field">
+                        <span class="xml-field-label">Author:</span>
+                        <span class="xml-field-value">${book.author}</span>
+                    </div>
+                    <div class="xml-field">
+                        <span class="xml-field-label">ISBN:</span>
+                        <span class="xml-field-value">${book.isbn}</span>
+                    </div>
+                    <div class="xml-field">
+                        <span class="xml-field-label">Publisher:</span>
+                        <span class="xml-field-value">${book.publisher}</span>
+                    </div>
+                    <div class="xml-field">
+                        <span class="xml-field-label">Edition:</span>
+                        <span class="xml-field-value">${book.edition}</span>
+                    </div>
+                    <div class="xml-field">
+                        <span class="xml-field-label">Price:</span>
+                        <span class="xml-price">${book.currency} ${book.price.toFixed(2)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Display code with syntax highlighting
+        function displayCode() {
+            // XML Code
+            const xmlCode = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE bookstore SYSTEM "books.dtd">
+<bookstore>
+${booksXMLData.map(book => `    <book>
+        <title>${book.title}</title>
+        <author>${book.author}</author>
+        <isbn>${book.isbn}</isbn>
+        <publisher>${book.publisher}</publisher>
+        <edition>${book.edition}</edition>
+        <price currency="${book.currency}">${book.price.toFixed(2)}</price>
+    </book>`).join('\n')}
+</bookstore>`;
+
+            // DTD Code
+            const dtdCode = `<?xml version="1.0" encoding="UTF-8"?>
+<!ELEMENT bookstore (book+)>
+<!ELEMENT book (title, author, isbn, publisher, edition, price)>
+<!ELEMENT title (#PCDATA)>
+<!ELEMENT author (#PCDATA)>
+<!ELEMENT isbn (#PCDATA)>
+<!ELEMENT publisher (#PCDATA)>
+<!ELEMENT edition (#PCDATA)>
+<!ELEMENT price (#PCDATA)>
+<!ATTLIST price currency CDATA #REQUIRED>`;
+
+            // XSD Code
+            const xsdCode = `<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    
+    <!-- Root element -->
+    <xs:element name="bookstore">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="book" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="title" type="xs:string"/>
+                            <xs:element name="author" type="xs:string"/>
+                            <xs:element name="isbn" type="isbnType"/>
+                            <xs:element name="publisher" type="xs:string"/>
+                            <xs:element name="edition" type="xs:string"/>
+                            <xs:element name="price" type="priceType"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    
+    <!-- Custom type for ISBN -->
+    <xs:simpleType name="isbnType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\\d{3}-\\d{1,5}-\\d{1,7}-\\d{1,7}-\\d{1}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <!-- Complex type for price with currency attribute -->
+    <xs:complexType name="priceType">
+        <xs:simpleContent>
+            <xs:extension base="xs:decimal">
+                <xs:attribute name="currency" type="xs:string" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+    
+</xs:schema>`;
+
+            document.getElementById('xml-display').textContent = xmlCode;
+            document.getElementById('dtd-display').textContent = dtdCode;
+            document.getElementById('xsd-display').textContent = xsdCode;
+        }
+
+        // Tab switching
+        function showCode(type) {
+            const tabs = document.querySelectorAll('.code-tab');
+            const contents = document.querySelectorAll('.code-content');
+
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+
+            event.target.classList.add('active');
+            document.getElementById(`${type}-code`).classList.add('active');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            displayBooksXML();
+            displayCode();
+            updateAuthUI();
+        });
+    </script>
+</body>
+
+</html>

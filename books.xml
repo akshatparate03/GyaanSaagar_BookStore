@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE bookstore SYSTEM "books.dtd">
+<bookstore>
+    <book>
+        <title>The Great Gatsby</title>
+        <author>F. Scott Fitzgerald</author>
+        <isbn>978-0-7432-7356-5</isbn>
+        <publisher>Scribner</publisher>
+        <edition>1st Edition</edition>
+        <price currency="USD">12.99</price>
+    </book>
+    <book>
+        <title>To Kill a Mockingbird</title>
+        <author>Harper Lee</author>
+        <isbn>978-0-06-112008-4</isbn>
+        <publisher>HarperCollins</publisher>
+        <edition>50th Anniversary Edition</edition>
+        <price currency="USD">14.99</price>
+    </book>
+    <book>
+        <title>1984</title>
+        <author>George Orwell</author>
+        <isbn>978-0-452-28423-4</isbn>
+        <publisher>Penguin Books</publisher>
+        <edition>Reprint Edition</edition>
+        <price currency="USD">13.99</price>
+    </book>
+    <book>
+        <title>Pride and Prejudice</title>
+        <author>Jane Austen</author>
+        <isbn>978-0-14-143951-8</isbn>
+        <publisher>Penguin Classics</publisher>
+        <edition>Revised Edition</edition>
+        <price currency="USD">11.99</price>
+    </book>
+    <book>
+        <title>The Catcher in the Rye</title>
+        <author>J.D. Salinger</author>
+        <isbn>978-0-316-76948-0</isbn>
+        <publisher>Little, Brown and Company</publisher>
+        <edition>Mass Market Edition</edition>
+        <price currency="USD">10.99</price>
+    </book>
+    <book>
+        <title>Brave New World</title>
+        <author>Aldous Huxley</author>
+        <isbn>978-0-06-085052-4</isbn>
+        <publisher>Harper Perennial</publisher>
+        <edition>Modern Classics Edition</edition>
+        <price currency="USD">13.99</price>
+    </book>
+    <book>
+        <title>The Hobbit</title>
+        <author>J.R.R. Tolkien</author>
+        <isbn>978-0-547-92822-7</isbn>
+        <publisher>Mariner Books</publisher>
+        <edition>Illustrated Edition</edition>
+        <price currency="USD">15.99</price>
+    </book>
+    <book>
+        <title>Dune</title>
+        <author>Frank Herbert</author>
+        <isbn>978-0-441-17271-9</isbn>
+        <publisher>Ace</publisher>
+        <edition>Deluxe Edition</edition>
+        <price currency="USD">16.99</price>
+    </book>
+</bookstore>
