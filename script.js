@@ -107,7 +107,7 @@ function sendOTP() {
 
 function sendOTPViaGmail(email, otp) {
   const scriptUrl =
-    "https://script.google.com/macros/s/AKfycby0fPlQDVbCNtzgGLpjZsYmzVwCPfBgIgsh0H-y3IdYGduCXCYpe7xPP7yvIPjaqxuKuA/exec";
+    "https://script.google.com/macros/s/AKfycbyDTluVsbbM8e-0F-yx67KrUdVzpE5evHKTPSJyFmruTPkKxcWp2e37sWZd7LHkFYnQ/exec";
 
   const data = {
     email: email,
@@ -240,42 +240,92 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // Register user
-function register() {
+// Updated Register function with PHP validation
+async function register() {
   const email = sessionStorage.getItem("userEmail");
   const fullName = document.getElementById("full-name").value;
   const password = document.getElementById("password").value;
 
-  if (!validateName(fullName)) {
-    document.getElementById("name-error").textContent =
-      "Full name must contain only letters and spaces";
-    return;
+  const nameError = document.getElementById("name-error");
+  const passwordError = document.getElementById("password-error");
+
+  nameError.textContent = "";
+  passwordError.textContent = "";
+
+  // Send to PHP for validation
+  const formData = new FormData();
+  formData.append("email", email);
+  formData.append("fullname", fullName);
+  formData.append("password", password);
+
+  try {
+    const response = await fetch("validate_register.php", {
+      method: "POST",
+      body: formData,
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      // Display PHP validation errors
+      if (result.errors.email) {
+        alert(result.errors.email);
+        return;
+      }
+      if (result.errors.fullname) {
+        nameError.textContent = result.errors.fullname;
+        return;
+      }
+      if (result.errors.password) {
+        passwordError.textContent = result.errors.password;
+        return;
+      }
+      return;
+    }
+
+    // PHP validation passed, save user
+    const encodedPassword = btoa(password);
+    const user = {
+      email,
+      name: fullName,
+      password: encodedPassword,
+    };
+
+    localStorage.setItem(`user_${email}`, JSON.stringify(user));
+    sessionStorage.setItem("currentUser", email);
+
+    alert("Account created successfully!");
+    clearAuthForm();
+    updateAuthUI();
+    window.location.href = "index.html";
+  } catch (error) {
+    console.error("PHP validation error:", error);
+    // Fallback to client-side validation
+    if (!validateName(fullName)) {
+      nameError.textContent = "Full name must contain only letters and spaces";
+      return;
+    }
+
+    const encodedPassword = btoa(password);
+    const user = {
+      email,
+      name: fullName,
+      password: encodedPassword,
+    };
+
+    localStorage.setItem(`user_${email}`, JSON.stringify(user));
+    sessionStorage.setItem("currentUser", email);
+
+    alert("Account created successfully!");
+    clearAuthForm();
+    updateAuthUI();
+    window.location.href = "index.html";
   }
-
-  // Encode password using base64 (basic encoding, not true encryption)
-  const encodedPassword = btoa(password);
-
-  // Save user to localStorage
-  const user = {
-    email,
-    name: fullName,
-    password: encodedPassword,
-  };
-
-  localStorage.setItem(`user_${email}`, JSON.stringify(user));
-
-  // Set current session
-  sessionStorage.setItem("currentUser", email);
-
-  alert("Account created successfully!");
-
-  // Clear form and redirect
-  clearAuthForm();
-  updateAuthUI();
-  window.location.href = "index.html";
 }
 
 // Login user
-function login() {
+// Updated Login function with PHP validation
+async function login() {
   const email = document.getElementById("login-email").value;
   const password = document.getElementById("login-password").value;
 
@@ -285,34 +335,80 @@ function login() {
   emailError.textContent = "";
   passwordError.textContent = "";
 
-  if (!email || !password) {
-    if (!email) emailError.textContent = "Email is required";
-    if (!password) passwordError.textContent = "Password is required";
-    return;
+  // Send to PHP for validation
+  const formData = new FormData();
+  formData.append("email", email);
+  formData.append("password", password);
+
+  try {
+    const response = await fetch("validate_login.php", {
+      method: "POST",
+      body: formData,
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      // Display PHP validation errors
+      if (result.errors.email) {
+        emailError.textContent = result.errors.email;
+      }
+      if (result.errors.password) {
+        passwordError.textContent = result.errors.password;
+      }
+      return;
+    }
+
+    // PHP validation passed, now check credentials
+    const storedUser = localStorage.getItem(`user_${email}`);
+    if (!storedUser) {
+      emailError.textContent = "Invalid email or password";
+      return;
+    }
+
+    const user = JSON.parse(storedUser);
+    const storedPassword = user.password;
+    const encodedPassword = btoa(password);
+
+    if (storedPassword !== encodedPassword) {
+      passwordError.textContent = "Invalid email or password";
+      return;
+    }
+
+    // Set current session
+    sessionStorage.setItem("currentUser", email);
+    alert("Logged in successfully!");
+    updateAuthUI();
+    window.location.href = "index.html";
+  } catch (error) {
+    console.error("PHP validation error:", error);
+    // Fallback to client-side validation
+    if (!email || !password) {
+      if (!email) emailError.textContent = "Email is required";
+      if (!password) passwordError.textContent = "Password is required";
+      return;
+    }
+
+    // Continue with normal login process
+    const storedUser = localStorage.getItem(`user_${email}`);
+    if (!storedUser) {
+      emailError.textContent = "Invalid email or password";
+      return;
+    }
+
+    const user = JSON.parse(storedUser);
+    const encodedPassword = btoa(password);
+
+    if (user.password !== encodedPassword) {
+      passwordError.textContent = "Invalid email or password";
+      return;
+    }
+
+    sessionStorage.setItem("currentUser", email);
+    alert("Logged in successfully!");
+    updateAuthUI();
+    window.location.href = "index.html";
   }
-
-  // Check if user exists
-  const storedUser = localStorage.getItem(`user_${email}`);
-  if (!storedUser) {
-    emailError.textContent = "Invalid email or password";
-    return;
-  }
-
-  const user = JSON.parse(storedUser);
-  const storedPassword = user.password;
-  const encodedPassword = btoa(password);
-
-  if (storedPassword !== encodedPassword) {
-    passwordError.textContent = "Invalid email or password";
-    return;
-  }
-
-  // Set current session
-  sessionStorage.setItem("currentUser", email);
-
-  alert("Logged in successfully!");
-  updateAuthUI();
-  window.location.href = "index.html";
 }
 
 // Logout user
